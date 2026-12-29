@@ -3,39 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Me Chama: entrega expressa de itens esquecidos entre hotéis e aeroportos. Documentos, celular ou mala chegam antes do seu embarque." />
+  <link rel="icon" href="assets/logo-icon.png" type="image/png" />
   <title>ME CHAMA — Entrega Expressa</title>
+
+  <meta property="og:title" content="ME CHAMA — Seu esquecimento não perde o voo" />
+  <meta property="og:description" content="Entrega expressa de itens esquecidos entre hotéis e aeroportos em até 30 minutos." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-    <div class="logo">
-        <div class="logo-circle">📦</div>
-        <span>ME CHAMA</span>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#topo" class="logo">
+      <img src="assets/logo.png" alt="Me Chama" class="logo-img" />
+    </a>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#app">O App</a></li>
+      <li><a href="#precos">Pacotes</a></li>
+      <li><a href="#publicos">Parcerias</a></li>
+      <li><a href="https://instagram.com/mechama.sp" target="_blank" rel="noopener noreferrer" class="nav-cta">Acompanhar Lançamento</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO DE LANÇAMENTO (nova em 12/12/2026; a hero anterior está comentada logo abaixo) -->
+  <section class="launch-hero" id="topo">
+    <div class="launch-hero-inner">
+
+      <div class="launch-copy">
+        <span class="launch-pill"><span class="launch-dot" aria-hidden="true"></span>Lançamento oficial</span>
+
+        <h1>O MeChama está chegando.</h1>
+        <p class="launch-tagline">Seu esquecimento não perde o voo.</p>
+
+        <p class="launch-text">
+          Esqueceu algo no hotel? Em poucos dias, é só pedir pelo app: a gente busca
+          e entrega no aeroporto antes do seu embarque, ou no endereço que você escolher.
+        </p>
+
+        <div class="launch-actions">
+          <a href="https://instagram.com/mechama.sp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acompanhar Lançamento</a>
+        </div>
+
+        <!--
+          Downloads bloqueados até o lançamento.
+          Para liberar um botão: troque o <span> por <a href="LINK DA LOJA">,
+          tire a classe "is-locked", o aria-disabled, o title, o cadeado e a faixa "Logo mais".
+        -->
+        <div class="store-buttons">
+          <span class="store-btn is-locked" aria-disabled="true" title="Disponível logo mais">
+            <span class="store-ribbon" aria-hidden="true">Logo mais</span>
+            <svg class="store-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <span class="store-label"><small>Baixar para</small><strong>Android</strong></span>
+          </span>
+
+          <span class="store-btn is-locked" aria-disabled="true" title="Disponível logo mais">
+            <span class="store-ribbon" aria-hidden="true">Logo mais</span>
+            <svg class="store-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <span class="store-label"><small>Baixar para</small><strong>iPhone</strong></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="launch-visual" aria-hidden="true">
+        <svg class="launch-route" viewBox="0 0 460 500">
+          <path d="M 36 96 C 110 -20, 350 -30, 420 80" fill="none" stroke="#FDB813" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15"/>
+          <!-- Pino do hotel (retirada) -->
+          <g transform="translate(12 35) scale(0.32)">
+            <path d="M75 190 C75 190 0 112 0 75 A75 75 0 1 1 150 75 C150 112 75 190 75 190 Z" fill="#F04E23"/>
+            <g transform="translate(39 39) scale(3)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <path d="M9 22v-4h6v4"/>
+              <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+            </g>
+          </g>
+          <!-- Pino do aeroporto (entrega) -->
+          <g transform="translate(396 19) scale(0.32)">
+            <path d="M75 190 C75 190 0 112 0 75 A75 75 0 1 1 150 75 C150 112 75 190 75 190 Z" fill="#FDB813"/>
+            <g transform="translate(39 39) scale(3)" fill="none" stroke="#0D1321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </g>
+          </g>
+          <!-- Brilhos da logo -->
+          <g fill="#FDB813" fill-opacity="0.8">
+            <path transform="translate(440 230) scale(9)" d="M0,-1 C0.13,-0.13 0.13,-0.13 1,0 C0.13,0.13 0.13,0.13 0,1 C-0.13,0.13 -0.13,0.13 -1,0 C-0.13,-0.13 -0.13,-0.13 0,-1 Z"/>
+            <path transform="translate(22 250) scale(7)" d="M0,-1 C0.13,-0.13 0.13,-0.13 1,0 C0.13,0.13 0.13,0.13 0,1 C-0.13,0.13 -0.13,0.13 -1,0 C-0.13,-0.13 -0.13,-0.13 0,-1 Z"/>
+          </g>
+        </svg>
+
+        <div class="launch-phone">
+          <div class="phone-notch"></div>
+          <div class="launch-screen">
+            <img src="assets/app-tela-inicial.webp" alt="" width="739" height="1600" />
+          </div>
+        </div>
+      </div>
+
     </div>
-    </nav>
+  </section>
 
-  <!-- HERO -->
-  <section class="hero">
+  <!-- HERO ANTERIOR (até 12/12/2026), guardada para voltar se precisar
+  <section class="hero" id="topo">
     <div class="hero-overlay">
-
-      <!-- HERO CONTENT -->
       <div class="hero-content">
         <h1>Seu esquecimento<br>
           <span>não perde o voo.</span>
         </h1>
 
         <p>
-          Esqueceu algo no hotel? A gente busca e entrega no aeroporto em até 30 minutos.<br>
+          Esqueceu algo no hotel? A gente busca e entrega ao aeroporto em até 30 minutos.<br>
           Documentos, celular, mala; o seu item chega antes de você embarcar!
         </p>
 
         <div class="hero-buttons">
-          <a href="mailto:mechamacontato@gmail.com" class="btn btn-primary">Registrar-se para Lançamento</a>
-          <!--<a href="https://wa.me/" class="btn btn-secondary">WhatsApp MeChama</a>-->
+          <a href="#cta" class="btn btn-primary">Registrar-se para Lançamento</a>
+          <a href="#como-funciona" class="btn btn-secondary">Saiba mais</a>
         </div>
       </div>
+    </div>
+  </section>
+  -->
+
+  <!-- CHECAGEM DE LANÇAMENTO (nova em 12/12/2026; mesmo fundo de "Como funciona", sem divisão) -->
+  <section class="section dark prelaunch" id="lancamento" aria-labelledby="prelaunchTitle">
+    <span class="prelaunch-eyebrow">Checagem final</span>
+    <h2 id="prelaunchTitle">Tudo pronto para a <span>decolagem.</span></h2>
+    <p class="section-sub">O lançamento oficial está a poucos dias. Confira, item por item, como a Me Chama se preparou para você.</p>
+
+    <div class="prelaunch-board" id="prelaunchBoard">
+      <div class="prelaunch-progress" aria-hidden="true">
+        <div class="prelaunch-bar"><span id="prelaunchFill"></span></div>
+        <span class="prelaunch-count" id="prelaunchCount">Checagem concluída</span>
+      </div>
+
+      <ol class="prelaunch-list">
+        <li class="pl-item">
+          <div class="pl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><path d="M10.5 18.5h3"/>
+            </svg>
+          </div>
+          <div class="pl-body">
+            <h3>App Store e Google Play</h3>
+            <p>O MeChama vai estar no iPhone e no Android, nas lojas oficiais de aplicativos.</p>
+          </div>
+          <span class="pl-status is-soon">Logo mais</span>
+        </li>
+
+        <li class="pl-item">
+          <div class="pl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/>
+              <path d="M9 17h6M6 14V9h5l3 4"/><path d="M14 9h3l1 5"/>
+            </svg>
+          </div>
+          <div class="pl-body">
+            <h3>Entregadores a postos</h3>
+            <p>Os entregadores parceiros da Me Chama já estão prontos para buscar e entregar o seu item.</p>
+          </div>
+          <span class="pl-status is-ok">✓ A postos</span>
+        </li>
+
+        <li class="pl-item">
+          <div class="pl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 14v-2a9 9 0 0 1 18 0v2"/>
+              <path d="M21 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/>
+              <path d="M3 14a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/>
+              <path d="M19 16v1a4 4 0 0 1-4 4h-3"/>
+            </svg>
+          </div>
+          <div class="pl-body">
+            <h3>Suporte e desenvolvimento</h3>
+            <p>O nosso time está pronto para ajudar e quer ouvir a sua opinião sobre o app.</p>
+            <a class="pl-link" href="mailto:contact@mechamaapp.com">contact@mechamaapp.com</a>
+          </div>
+          <span class="pl-status is-ok">✓ Prontos</span>
+        </li>
+
+        <li class="pl-item pl-insta">
+          <div class="pl-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+          </div>
+          <div class="pl-body">
+            <h3>Instagram a todo vapor</h3>
+            <p>Novidades, bastidores e o lançamento em primeira mão. Vem com a gente!</p>
+            <a class="btn btn-primary pl-cta" href="https://instagram.com/mechama.sp" target="_blank" rel="noopener noreferrer">Visitar o @mechama.sp</a>
+          </div>
+          <span class="pl-status is-ok">✓ No ar</span>
+        </li>
+      </ol>
+
+      <button type="button" class="pl-replay" id="prelaunchReplay">↻ Refazer a checagem</button>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="section dark">
+    <div id="section-dark-title">
+      <h2>Como funciona</h2>
+      <p>Simples, rápido e seguro. Em 4 passos seu item chega ao aeroporto.</p>
+    </div>
+
+    <div class="hiw-steps">
+      <span class="hiw-line" aria-hidden="true"></span>
+
+      <div class="hiw-step">
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/>
+            <circle cx="12" cy="9" r="2.3"/>
+          </svg>
+        </div>
+        <h3>Solicite</h3>
+        <p>Informe hotel, item e aeroporto</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="1.6"/>
+            <path d="M8.5 12a3.5 3.5 0 0 1 7 0"/>
+            <path d="M5.5 12a6.5 6.5 0 0 1 13 0"/>
+          </svg>
+        </div>
+        <h3>Acompanhe</h3>
+        <p>Rastreamento em tempo real</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>Confirme</h3>
+        <p>Ajude nossos parceiros a identificar o item</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 8l9-4 9 4-9 4-9-4z"/>
+            <path d="M3 8v8l9 4 9-4V8"/>
+            <path d="M12 12v8"/>
+          </svg>
+        </div>
+        <h3>Receba</h3>
+        <p>Retirada segura dentro do aeroporto, na saída do seu terminal</p>
+      </div>
+    </div>
+
+    <div class="hiw-cta">
+      <p>Quer ver tudo isso acontecendo na prática?</p>
+      <a href="#app" class="btn btn-primary">Ver prévia do aplicativo</a>
+    </div>
+  </section>
+
+  <!-- CONHEÇA O APP -->
+  <section id="app" class="section dark app-showcase">
+    <div class="app-showcase-text">
+      <h2>Conheça o novo app</h2>
+      <p>Pedir a devolução do seu item esquecido nunca foi tão simples. Nossa nova experiência guia você do início ao fim, com total transparência sobre prazos e valores.</p>
+      <ul class="app-features">
+        <li>Fluxo guiado passo a passo</li>
+        <li>Escolha rápida do seu nível de urgência</li>
+        <li>Informações claras para mais segurança</li>
+        <li>Acompanhe ao vivo</li>
+      </ul>
+    </div>
+
+    <div class="app-slider-wrap">
+      <div class="app-slider">
+        <button type="button" class="slider-arrow" id="appPrev" aria-label="Tela anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-viewport">
+            <div class="phone-track" id="appTrack">
+              <div class="phone-slide"><img src="assets/app-screen-1.png" alt="Tela de escolha do nível de urgência no app Me Chama" loading="lazy" /></div>
+              <div class="phone-slide"><img src="assets/app-screen-2.png" alt="Tela de seleção de hotel e aeroporto no app Me Chama" loading="lazy" /></div>
+              <div class="phone-slide"><img src="assets/app-screen-3.png" alt="Tela de detalhes do item no app Me Chama" loading="lazy" /></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slider-arrow" id="appNext" aria-label="Próxima tela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="slide-caption" id="appCaption" aria-live="polite">Quão rápido você precisa?</p>
+
+      <div class="slider-dots" id="appDots" aria-hidden="true">
+        <span class="dot is-on"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGÊNCIA -->
+  <section id="precos" class="section light urgency">
+    <h2>Qual a sua urgência hoje?</h2>
+    <p class="section-sub">Sua escolha define a prioridade do pedido na nossa rede de parceiros.</p>
+
+    <div class="gauge" aria-hidden="true">
+      <svg class="gauge-svg" viewBox="0 0 200 118">
+        <path class="gauge-track" d="M20 100 A80 80 0 0 1 180 100" />
+        <path class="gauge-fill" id="gaugeFill" d="M20 100 A80 80 0 0 1 180 100" />
+        <line class="gauge-needle" id="gaugeNeedle" x1="100" y1="100" x2="100" y2="36" />
+        <circle class="gauge-hub" cx="100" cy="100" r="6" />
+      </svg>
+      <div class="gauge-readout">
+        <strong id="gaugeValue">25%</strong><br><br><br>
+      </div>
+      <small id="gaugeLabel">Estratégica</small>
+    </div>
+
+    <div class="urgency-grid" id="urgencyGrid">
+
+      <article class="u-card u-low is-active" data-level="0">
+        <span class="u-tag">Menor custo</span>
+        <h3>Estratégica</h3>
+        <p class="u-price">R$180 <span>+ km</span></p>
+        <ul class="u-feats">
+          <li>Rastreamento</li>
+          <li>Validação do Item</li>
+          <li>Suporte</li>
+        </ul>
+        <button type="button" class="u-details" data-level="0" aria-pressed="false">Detalhes</button>
+      </article>
+
+      <article class="u-card u-mid" data-level="1">
+        <span class="u-tag">Mais popular</span>
+        <h3>Prioritária</h3>
+        <p class="u-price">R$280 <span>+ km</span></p>
+        <ul class="u-feats">
+          <li>Maior prioridade na fila</li>
+          <li>Reembolso integral</li>
+          <li>Devolução do item</li>
+        </ul>
+        <button type="button" class="u-details" data-level="1" aria-pressed="false">Detalhes</button>
+      </article>
+
+      <article class="u-card u-high" data-level="2">
+        <span class="u-tag">Urgência máxima</span>
+        <h3>Essencial VIP</h3>
+        <p class="u-price">R$360 <span>+ km</span></p>
+        <ul class="u-feats">
+          <li>Prioridade máxima</li>
+          <li>Rota colaborativa</li>
+          <li>Suporte VIP</li>
+          <li>Comunicação com aeroporto</li>
+        </ul>
+        <button type="button" class="u-details" data-level="2" aria-pressed="false">Detalhes</button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PÚBLICOS -->
+  <section id="publicos" class="section light audience">
+    <h2>Feito para todos os lados da jornada</h2>
+    <p class="section-sub">Conheça a Me Chama sob a perspectiva de quem faz parte da nossa rede.</p>
+
+    <div class="audience-grid">
+
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/>
+            <path d="M9 17h6M6 14V9h5l3 4"/><path d="M14 9h3l1 5"/>
+          </svg>
+        </div>
+        <h3>Parceiros Entregadores</h3>
+        <p>Ganhe fazendo entregas expressas entre hotéis e aeroportos, com pagamentos rápidos e rotas padronizadas.</p>
+        <a href="/parceiros" class="btn btn-outline">Seja um parceiro</a>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M4 21h17"/>
+            <path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>
+          </svg>
+        </div>
+        <h3>Hotéis</h3>
+        <p>Ofereça aos seus hóspedes uma solução confiável para itens esquecidos, com mais satisfação e menos dor de cabeça para a sua equipe.</p>
+        <a href="/hotels" class="btn btn-outline">Associe seu hotel</a>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/>
+            <path d="M17 6v6M20 9h-6"/>
+          </svg>
+        </div>
+        <h3>Afiliados <span class="badge-new">Novo</span></h3>
+        <p>Indique o Me Chama para hotéis e viajantes e ganhe comissões recorrentes por cada indicação ativa.</p>
+        <a href="/afiliados" class="btn btn-outline">Quero ser afiliado</a>
+      </div>
+
+    </div>
+    <br><p class="section-sub">Saiba mais em parcerias@mechamaapp.com</p>
+  </section>
+
+  <!-- DOWNLOAD
+  <section id="download" class="section dark download-cta">
+    <h2>Leve o Me Chama com você</h2>
+    <p class="section-sub">Baixe o app e nunca mais perca um voo por causa de um esquecimento.</p>
+    <!- - TROCAR: coloque aqui o link de download do Expo - ->
+    <a href="#" class="btn btn-primary btn-lg">Baixar o App</a>
+    <p class="download-note">Disponível primeiro via Expo. Em breve na App Store e no Google Play.</p>
+  </section> -->
+
+  <!-- LANÇAMENTO -->
+  <section class="section dark launch">
+    <span class="badge-launch">Lançamento em breve</span>
+    <h2>Estamos chegando até você</h2>
+    <p class="section-sub">Estamos nos preparando para o grande lançamento do Me Chama. Fique de olho nos nossos canais oficiais:</p>
+
+    <div class="channels">
+      <a href="mailto:contact@mechamaapp.com" class="channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        contact@mechamaapp.com
+      </a>
+      <!-- TROCAR: ajuste para o handle real do Instagram -->
+      <a href="https://instagram.com/mechama.sp" target="_blank" rel="noopener noreferrer" class="channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        @mechama.sp
+      </a>
+      <a href="https://mechamaapp.com" class="channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+        mechamaapp.com
+      </a>
     </div>
   </section>
 
@@ -47,72 +469,21 @@
     <div class="stat"><strong>100%</strong><span>SEGURO</span><br><small>Rastreamento Total</small></div>
   </section>
 
-  <!-- COMO FUNCIONA -->
-  <section class="section dark">
-    <div id="section-dark-title">
-        <h2>Como funciona</h2>
-        <p>Simples, rápido e seguro. Em 4 passos seu item chega ao aeroporto.</p>
-    </div>
-
-    <div class="grid-4">
-      <div class="card">📍<h3>Solicite</h3><p>Informe hotel, item e aeroporto</p></div>
-      <div class="card">🧭<h3>Acompanhe</h3><p>Rastreamento em tempo real</p></div>
-      <div class="card">🛡️<h3>Confirme</h3><p>Ajude nossos parceiros a identificar o item</p></div>
-      <div class="card">📦<h3>Receba</h3><p>Retirada segura dentro do aeroporto, na saída do seu terminal</p></div>
-    </div>
-  </section>
-
-  <!-- PREÇOS -->
-  <section class="section light">
-    <h2>Qual a sua urgência hoje?</h2>
-
-    <div class="grid-3">
-      <div class="price-card">
-        <h3>Estratégica</h3>
-        <p class="price">R$180 + KM</p><br>
-        
-          <p>Rastreamento</p>
-          <p>Código de segurança</p>
-          <p>Suporte</p>
-        
-      </div>
-
-      <div class="price-card popular">
-        <span class="badge">Mais popular</span>
-        <h3>Prioritária</h3>
-        <p class="price">R$280 + KM</p><br>
-        
-          <p>Maior prioridade para maiores urgências</p>
-          <p>Reembolso integral</p>
-          <p>Devolução do item</p>
-        
-      </div>
-
-      <div class="price-card">
-        <h3>Essencial VIP</h3>
-        <p class="price">R$360 + KM</p><br>
-        
-          <p>Prioridade Máxima</p>
-          <p>Rota colaborativa</p>
-          <p>Suporte VIP</p>
-          <p>Comunicação com Aeroporto</p>
-        
-      </div>
-    </div>
-  </section>
-
   <!-- CTA -->
-  <section class="cta">
+  <section class="cta" id="cta">
     <h2>Não deixe seu próximo voo partir sem você</h2>
-    <p>Pré-cadastre-se agora e garanta paz futura.<br><i>mechamacontato@gmail.com</i></p>
-    <a href="mailto:mechamacontato@gmail.com" class="btn btn-primary">Saiba Mais</a>
+    <p>Pré-cadastre-se agora por nosso e-mail e garanta paz futura.<br><i>contact@mechamaapp.com</i></p>
+    <a href="mailto:contact@mechamaapp.com" class="btn btn-primary">Saiba Mais</a>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    © 2026 ME CHAMA. Todos os direitos reservados.<br>mechamacontato@gmail.com
-    <br><br>As informações de tempo de entrega apresentadas são estimativas que podem ser influenciadas pela distância entre seu hotél e aeroporto, além do trânsito local.
+    ©2026 ME CHAMA. Todos os direitos reservados.<br>contact@mechamaapp.com
+    <br><br>As informações de tempo de entrega apresentadas são estimativas que podem ser influenciadas pelo tipo de operação escolhido, a distância entre seu local de retirada e aeroporto, além do trânsito local e oferta de entregadores.
+
+    <br><a href="politica-de-privacidade.html">Política de privacidade</a>
   </footer>
 
+  <script src="script.js" defer></script>
 </body>
 </html>
